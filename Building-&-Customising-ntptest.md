@@ -18,7 +18,7 @@ g++ -O2 -std=c++17 -o ntptest ntptest.cpp -lm
 ```
 
 That's a dynamically linked build — fine for local use. If you want a
-portable binary that runs on any Linux box without worrying about library
+portable binary that runs on any Linux system without worrying about library
 versions, build it statically instead:
 
 ```bash
