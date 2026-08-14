@@ -1,25 +1,25 @@
 
-ntptest is a single self-contained C++ file, so building it is pretty
-straightforward. No build system, no dependencies beyond a C++17-capable
+ntptest is a single self-contained C++ file, building it is pretty
+simple. There are no dependencies beyond a C++17 capable
 compiler and the standard C library.
 
 ## Requirements
 
-- `g++` (GCC 7 or later, C++17 support required)
-- Standard POSIX headers — nothing exotic
+- `g++` (GCC 7 or later, C++17 support is required)
+- Standard POSIX headers
 
 On Debian/Ubuntu: `sudo apt install g++ build-essential`
 On Arch: `sudo pacman -S gcc`
 
-## Basic Build
+## Basic building
 
 ```bash
 g++ -O2 -std=c++17 -o ntptest ntptest.cpp -lm
 ```
 
-That's a dynamically linked build — fine for local use. If you want a
-portable binary that runs on any Linux system without worrying about library
-versions, build it statically instead:
+This is a dynamically linked build, it's best for use only on the local system. If you want a
+portable binary that runs on any compatible Linux system without worrying about library
+versions, you may build it as static.
 
 ```bash
 g++ -O2 -std=c++17 -static-libstdc++ -static-libgcc -o ntptest ntptest.cpp -lm
@@ -41,7 +41,6 @@ g++ -O2 -std=c++17 -static -o ntptest ntptest.cpp -lm
 
 The release packages target three architectures. The cross-compilers
 needed on Debian/Ubuntu:
-
 ```bash
 sudo apt install g++-aarch64-linux-gnu   # arm64
 sudo apt install g++-arm-linux-gnueabihf # armhf (32-bit ARM)
